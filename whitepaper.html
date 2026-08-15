@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Synth sETH — Whitepaper</title>
+
+  <!-- Existing project stylesheet — DO NOT MODIFY -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Whitepaper-only styling -->
+  <style>
+    /* =========================================================
+       SYNTH sETH — WHITEPAPER LAYOUT
+       Whitepaper-only styles.
+       Existing style.css remains untouched.
+       ========================================================= */
+
+    .whitepaper-page {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 55px 24px 80px;
+      box-sizing: border-box;
+    }
+
+    .whitepaper-container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.98);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 22px;
+      padding: 52px 58px 60px;
+      box-sizing: border-box;
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.08);
+    }
+
+    .wp-header {
+      text-align: center;
+      padding: 10px 0 42px;
+      margin-bottom: 38px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.10);
+    }
+
+    .wp-header img {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 22px;
+    }
+
+    .wp-header h1 {
+      margin: 0;
+      font-size: 42px;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+    }
+
+    .wp-header p {
+      margin: 12px auto 0;
+      max-width: 650px;
+      text-align: center;
+      font-size: 17px;
+      line-height: 1.7;
+      opacity: 0.78;
+    }
+
+    .wp-section {
+      margin: 0 0 34px;
+      padding: 28px 30px 30px;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.75);
+      box-sizing: border-box;
+    }
+
+    .wp-section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .wp-section h2 {
+      margin: 0 0 22px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(0, 0, 0, 0.08);
+      font-size: 25px;
+      line-height: 1.35;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .wp-section h3 {
+      margin: 25px 0 12px;
+      font-size: 18px;
+      line-height: 1.5;
+      font-weight: 750;
+    }
+
+    .wp-section p {
+      margin: 0 0 17px;
+      font-size: 16px;
+      line-height: 1.85;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    .wp-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .wp-section ul {
+      margin: 12px 0 20px;
+      padding-left: 25px;
+    }
+
+    .wp-section li {
+      margin: 0 0 10px;
+      font-size: 16px;
+      line-height: 1.75;
+      text-align: left;
+    }
+
+    .wp-section strong {
+      font-weight: 750;
+    }
+
+    /* Abstract / Intro card */
+
+    .wp-abstract {
+      margin-bottom: 34px;
+      padding: 30px 32px;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.025);
+    }
+
+    .wp-abstract h2 {
+      margin: 0 0 18px;
+      font-size: 25px;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+
+    .wp-abstract p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.9;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    /* Tables */
+
+    .wp-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 22px 0 24px;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 14px;
+      box-sizing: border-box;
+    }
+
+    .wp-table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      border-spacing: 0;
+      font-size: 15px;
+    }
+
+    .wp-table th {
+      padding: 15px 16px;
+      text-align: left;
+      font-weight: 800;
+      line-height: 1.45;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.10);
+      background: rgba(0, 0, 0, 0.045);
+    }
+
+    .wp-table td {
+      padding: 14px 16px;
+      line-height: 1.6;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    }
+
+    .wp-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .wp-table .total-row td {
+      font-weight: 800;
+      border-top: 2px solid rgba(0, 0, 0, 0.10);
+      background: rgba(0, 0, 0, 0.025);
+    }
+
+    /* Supply highlight */
+
+    .supply-highlight {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 22px 0 30px;
+    }
+
+    .supply-box {
+      min-height: 125px;
+      padding: 22px 18px;
+      box-sizing: border-box;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 15px;
+      background: rgba(0, 0, 0, 0.025);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .supply-box .label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 13px;
+      line-height: 1.4;
+      font-weight: 700;
+      opacity: 0.68;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .supply-box .value {
+      display: block;
+      font-size: 19px;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+
+    /* Links */
+
+    .wp-link-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.02);
+      overflow-wrap: anywhere;
+    }
+
+    .wp-link-box a {
+      font-weight: 650;
+      word-break: break-word;
+    }
+
+    /* Roadmap */
+
+    .roadmap-note {
+      margin-top: 18px;
+    }
+
+    /* Disclaimer */
+
+    .wp-disclaimer {
+      margin-top: 34px;
+      padding: 30px 32px;
+      border: 1px solid rgba(0, 0, 0, 0.11);
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.025);
+    }
+
+    .wp-disclaimer h2 {
+      margin: 0 0 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(0, 0, 0, 0.08);
+      font-size: 25px;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+
+    .wp-disclaimer p {
+      margin: 0 0 17px;
+      font-size: 16px;
+      line-height: 1.85;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .wp-disclaimer p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+
+    .wp-footer {
+      margin-top: 42px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(0, 0, 0, 0.10);
+      text-align: center;
+    }
+
+    .wp-footer p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .wp-footer p:last-child {
+      margin-bottom: 0;
+    }
+
+    .wp-footer a {
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       RESPONSIVE
+       ========================================================= */
+
+    @media (max-width: 800px) {
+
+      .whitepaper-page {
+        padding: 30px 14px 55px;
+      }
+
+      .whitepaper-container {
+        padding: 34px 22px 42px;
+        border-radius: 17px;
+      }
+
+      .wp-header {
+        padding-bottom: 30px;
+        margin-bottom: 28px;
+      }
+
+      .wp-header img {
+        width: 88px;
+        height: 88px;
+        margin-bottom: 17px;
+      }
+
+      .wp-header h1 {
+        font-size: 33px;
+      }
+
+      .wp-header p {
+        font-size: 15px;
+      }
+
+      .wp-section {
+        padding: 23px 20px 25px;
+        margin-bottom: 24px;
+      }
+
+      .wp-section h2,
+      .wp-abstract h2,
+      .wp-disclaimer h2 {
+        font-size: 22px;
+      }
+
+      .wp-section p,
+      .wp-abstract p,
+      .wp-disclaimer p {
+        font-size: 15px;
+        line-height: 1.8;
+      }
+
+      .wp-section li {
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      .wp-abstract {
+        padding: 24px 20px;
+        margin-bottom: 24px;
+      }
+
+      .supply-highlight {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .supply-box {
+        min-height: 105px;
+      }
+
+      .wp-disclaimer {
+        padding: 24px 20px;
+        margin-top: 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+
+      .whitepaper-page {
+        padding: 18px 9px 40px;
+      }
+
+      .whitepaper-container {
+        padding: 25px 14px 32px;
+        border-radius: 14px;
+      }
+
+      .wp-header h1 {
+        font-size: 29px;
+      }
+
+      .wp-section {
+        padding: 20px 16px 22px;
+        border-radius: 13px;
+      }
+
+      .wp-section h2,
+      .wp-abstract h2,
+      .wp-disclaimer h2 {
+        font-size: 20px;
+      }
+
+      .wp-section p,
+      .wp-abstract p,
+      .wp-disclaimer p {
+        font-size: 14px;
+        line-height: 1.78;
+      }
+
+      .wp-section li {
+        font-size: 14px;
+      }
+
+      .wp-table {
+        font-size: 13px;
+      }
+
+      .wp-table th,
+      .wp-table td {
+        padding: 12px 13px;
+      }
+
+      .supply-box .value {
+        font-size: 17px;
+      }
+    }
+
+    @media print {
+
+      .whitepaper-page {
+        padding: 0;
+        max-width: none;
+      }
+
+      .whitepaper-container {
+        max-width: none;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+
+      .wp-section,
+      .wp-abstract,
+      .wp-disclaimer {
+        break-inside: avoid;
+      }
+
+      .wp-table-wrap {
+        overflow: visible;
+      }
+    }
+
+/* FINAL WHITEPAPER ISOLATION — style.css remains untouched */
+.whitepaper-body{margin:0!important;padding:0!important;background:#f4f6f5!important;color:#202522!important;font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif!important;line-height:1.7!important}
+.whitepaper-body *,.whitepaper-body *::before,.whitepaper-body *::after{box-sizing:border-box}
+.whitepaper-body .whitepaper-page{width:100%!important;max-width:1180px!important;margin:0 auto!important;padding:48px 24px 80px!important}
+.whitepaper-body .whitepaper-container{width:100%!important;max-width:960px!important;margin:0 auto!important;padding:54px 64px 64px!important;background:#fff!important;color:#202522!important;border:1px solid #dfe5e1!important;border-radius:22px!important;box-shadow:0 20px 55px rgba(0,0,0,.10)!important}
+.whitepaper-body .wp-header{position:static!important;top:auto!important;z-index:auto!important;width:100%!important;margin:0 0 40px!important;padding:4px 0 34px!important;background:transparent!important;color:#202522!important;border-bottom:1px solid #dfe5e1!important;text-align:center!important}
+.whitepaper-body .wp-logo-wrap{width:118px!important;height:118px!important;margin:0 auto 22px!important;padding:8px!important;display:flex!important;align-items:center!important;justify-content:center!important;border:1px solid #dfe5e1!important;border-radius:50%!important;background:#fff!important;box-shadow:0 8px 22px rgba(0,0,0,.08)!important}
+.whitepaper-body .wp-logo-wrap img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;display:block!important;object-fit:contain!important;border-radius:50%!important}
+.whitepaper-body .wp-header h1{margin:0!important;color:#171b19!important;font-size:42px!important;line-height:1.18!important;font-weight:800!important;letter-spacing:-.8px!important}
+.whitepaper-body .wp-header p{max-width:680px!important;margin:12px auto 0!important;color:#59615c!important;font-size:17px!important;line-height:1.7!important;text-align:center!important}
+.whitepaper-body .wp-abstract,.whitepaper-body .wp-section,.whitepaper-body .wp-disclaimer{width:100%!important;color:#202522!important}
+.whitepaper-body .wp-abstract{margin-bottom:30px!important;padding:28px 32px!important;background:#f7f9f8!important;border:1px solid #dfe5e1!important;border-radius:16px!important}
+.whitepaper-body .wp-section{margin:0 0 28px!important;padding:30px 32px 32px!important;background:#fff!important;border:1px solid #dfe5e1!important;border-radius:16px!important}
+.whitepaper-body .wp-section h2,.whitepaper-body .wp-abstract h2,.whitepaper-body .wp-disclaimer h2{color:#171b19!important}
+.whitepaper-body .wp-section h2{margin:0 0 22px!important;padding-bottom:12px!important;border-bottom:2px solid #e4e9e6!important;font-size:25px!important;line-height:1.35!important;font-weight:800!important;text-align:left!important}
+.whitepaper-body .wp-section h3{color:#2c3530!important;margin:27px 0 13px!important;font-size:18px!important;line-height:1.5!important;font-weight:750!important}
+.whitepaper-body .wp-section p,.whitepaper-body .wp-abstract p,.whitepaper-body .wp-disclaimer p{color:#343b37!important;font-size:16px!important;line-height:1.9!important;text-align:justify!important;text-justify:inter-word!important;margin:0 0 17px!important}
+.whitepaper-body .wp-section ul{margin:14px 0 21px!important;padding-left:27px!important}
+.whitepaper-body .wp-section li{color:#343b37!important;margin:0 0 10px!important;font-size:16px!important;line-height:1.8!important;text-align:left!important}
+.whitepaper-body .wp-section strong,.whitepaper-body .wp-disclaimer strong{color:#202522!important}
+.whitepaper-body .wp-table-wrap{width:100%!important;margin:22px 0 26px!important;overflow-x:auto!important;border:1px solid #dfe5e1!important;border-radius:12px!important}
+.whitepaper-body .wp-table{width:100%!important;min-width:620px!important;color:#343b37!important;background:#fff!important}
+.whitepaper-body .wp-table th{color:#202522!important;background:#f1f4f2!important;padding:15px 16px!important;text-align:left!important}
+.whitepaper-body .wp-table td{color:#343b37!important;padding:14px 16px!important;text-align:left!important;vertical-align:top!important}
+.whitepaper-body .wp-table .total-row td{color:#202522!important;background:#f7f9f8!important}
+.whitepaper-body .supply-highlight{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;margin:22px 0 30px!important}
+.whitepaper-body .supply-box{min-height:125px!important;padding:22px 18px!important;background:#f7f9f8!important;color:#202522!important;border:1px solid #dfe5e1!important;border-radius:14px!important}
+.whitepaper-body .supply-box .label{color:#68716b!important}.whitepaper-body .supply-box .value{color:#202522!important}
+.whitepaper-body .wp-link-box{background:#f7f9f8!important;border-color:#dfe5e1!important}.whitepaper-body .wp-link-box p{margin-bottom:0!important}
+.whitepaper-body a{color:#286b48!important;text-decoration:none!important}.whitepaper-body a:hover{text-decoration:underline!important}
+.whitepaper-body .wp-disclaimer{margin-top:28px!important;padding:28px 32px!important;background:#f7f9f8!important;border:1px solid #dfe5e1!important;border-radius:16px!important}
+.whitepaper-body .wp-footer{margin-top:38px!important;padding-top:25px!important;background:transparent!important;color:#68716b!important;border-top:1px solid #dfe5e1!important;text-align:center!important}
+.whitepaper-body .wp-footer p{color:#68716b!important;margin:0 0 10px!important;font-size:14px!important;line-height:1.6!important}
+@media(max-width:800px){.whitepaper-body .whitepaper-page{padding:28px 14px 55px!important}.whitepaper-body .whitepaper-container{padding:36px 22px 44px!important;border-radius:17px!important}.whitepaper-body .wp-logo-wrap{width:96px!important;height:96px!important}.whitepaper-body .wp-header h1{font-size:33px!important}.whitepaper-body .wp-section{padding:24px 20px 26px!important;margin-bottom:24px!important}.whitepaper-body .wp-section p,.whitepaper-body .wp-abstract p,.whitepaper-body .wp-disclaimer p,.whitepaper-body .wp-section li{font-size:15px!important;line-height:1.85!important}.whitepaper-body .supply-highlight{grid-template-columns:1fr!important}}
+@media(max-width:480px){.whitepaper-body .whitepaper-page{padding:16px 8px 40px!important}.whitepaper-body .whitepaper-container{padding:27px 14px 34px!important;border-radius:14px!important}.whitepaper-body .wp-section{padding:20px 16px 22px!important}.whitepaper-body .wp-section p,.whitepaper-body .wp-abstract p,.whitepaper-body .wp-disclaimer p,.whitepaper-body .wp-section li{font-size:14px!important;line-height:1.82!important}.whitepaper-body .wp-table{min-width:560px!important;font-size:13px!important}}
+  </style>
+</head>
+
+<body class="whitepaper-body">
+
+  <main class="whitepaper-page">
+
+    <div class="whitepaper-container">
+
+      <!-- HEADER -->
+
+      <header class="wp-header">
+
+        <!-- Existing project logo -->
+        <div class="wp-logo-wrap"><img src="images/logo.png" alt="Synth sETH Logo"></div>
+
+        <h1>Whitepaper</h1>
+
+        <p>
+          Synth sETH — Independent Ethereum Token Project
+        </p>
+
+      </header>
+
+
+      <!-- ABSTRACT -->
+
+      <section class="wp-abstract">
+
+        <h2>Abstract</h2>
+
+        <p>
+          Synth sETH is an independent Ethereum-based token project established around a
+          transparent, verifiable ERC-20 token and a documented framework for future development.
+          The project separates the capabilities of the currently deployed token from protocol
+          concepts that may be developed in the future. This distinction is central to the
+          project's documentation: proposed architecture is not presented as deployed
+          functionality, and future utility is not represented as an existing service.
+        </p>
+
+      </section>
+
+
+      <!-- 1 -->
+
+      <section class="wp-section">
+
+        <h2>1. Project Overview</h2>
+
+        <p>
+          Synth sETH is an independently developed ERC-20 token deployed on Ethereum Mainnet.
+          The current on-chain asset is the foundation for the project's future development and
+          ecosystem plans.
+        </p>
+
+        <p>
+          The project documentation is designed around three principles: verifiable on-chain
+          facts, explicit separation between current and planned functionality, and independent
+          project identity. The deployed contract, supply, decimals, and network can be
+          independently checked on Ethereum through Etherscan.
+        </p>
+
+      </section>
+
+
+      <!-- 2 -->
+
+      <section class="wp-section">
+
+        <h2>2. Project Objectives</h2>
+
+        <p>
+          The long-term direction of Synth sETH is to explore an Ethereum-native framework in
+          which a fungible token can serve as a foundation for additional decentralized financial
+          infrastructure. The project may investigate synthetic-asset concepts, collateral
+          mechanisms, market integrations, and other programmable components as development
+          progresses.
+        </p>
+
+        <p>
+          These objectives are developmental rather than guarantees. A concept becomes a project
+          capability only when the relevant contracts, infrastructure, security controls, and
+          user-facing implementation have actually been deployed and made available.
+        </p>
+
+      </section>
+
+
+      <!-- 3 -->
+
+      <section class="wp-section">
+
+        <h2>3. Current State and Scope</h2>
+
+        <h3>3.1 Currently Deployed</h3>
+
+        <ul>
+          <li>Synth sETH ERC-20 token on Ethereum Mainnet.</li>
+          <li>Initial supply of 2,500,000,000 sETH.</li>
+          <li>18 decimal places.</li>
+          <li>Publicly accessible contract information on Etherscan.</li>
+          <li>Public project documentation through this website and accompanying whitepaper.</li>
+        </ul>
+
+        <h3>3.2 Future / Planned Scope</h3>
+
+        <p>
+          Potential future development may include protocol components related to synthetic
+          assets, collateral management, oracle integrations, decentralized markets, governance,
+          staking, and ecosystem integrations. None of these concepts should be interpreted as
+          currently operational solely because they appear in this document.
+        </p>
+
+      </section>
+
+
+      <!-- 4 -->
+
+      <section class="wp-section">
+
+        <h2>4. Technical Foundation</h2>
+
+        <h3>4.1 Ethereum and ERC-20</h3>
+
+        <p>
+          The deployed sETH token follows the ERC-20 token standard on Ethereum Mainnet.
+          ERC-20 provides a common interface for balances, transfers, allowances, and other
+          token interactions. The deployed contract and its on-chain state remain the
+          authoritative source for the token's current technical properties.
+        </p>
+
+        <h3>4.2 Contract Transparency</h3>
+
+        <p>
+          The project's contract address is published openly so that users and reviewers can
+          independently inspect the token on Ethereum. Contract verification and on-chain
+          activity should be evaluated through the relevant blockchain explorer rather than
+          through claims made solely on this website.
+        </p>
+
+        <h3>4.3 Future Protocol Architecture</h3>
+
+        <p>
+          If future protocol components are developed, the architecture may be organized into
+          separate modules for collateral management, synthetic-asset contracts, oracle data,
+          market infrastructure, governance, and risk controls. The exact architecture will
+          depend on technical research, testing, security assessment, and implementation decisions.
+        </p>
+
+      </section>
+
+
+      <!-- 5 -->
+
+      <section class="wp-section">
+
+        <h2>5. Synthetic-Asset Framework</h2>
+
+        <p>
+          A synthetic asset is generally a blockchain-based representation designed to provide
+          economic exposure to a reference asset or market without requiring direct custody of
+          that reference asset. Such systems can involve collateral, price data, issuance and
+          redemption rules, liquidation mechanisms, and market liquidity.
+        </p>
+
+        <p>
+          If Synth sETH develops synthetic-asset functionality, each supported asset would
+          require explicit technical specifications covering its reference data, collateral
+          model, issuance and redemption mechanics, risk parameters, and market integration.
+          These requirements are intentionally not represented as already deployed by this
+          document.
+        </p>
+
+      </section>
+
+
+      <!-- 6 -->
+
+      <section class="wp-section">
+
+        <h2>6. Collateral and Risk Model</h2>
+
+        <p>
+          A future collateralized system could require users to lock eligible assets against
+          issued synthetic positions. A robust design would need to define collateral ratios,
+          valuation methodology, liquidation thresholds, liquidation incentives, supported
+          collateral, and safeguards against abnormal market conditions.
+        </p>
+
+        <p>
+          These mechanisms are design considerations rather than claims about an active
+          Synth sETH collateral protocol. Their eventual implementation would require dedicated
+          smart contracts, testing, monitoring, and security review.
+        </p>
+
+      </section>
+
+
+      <!-- 7 -->
+
+      <section class="wp-section">
+
+        <h2>7. Oracle and Market Infrastructure</h2>
+
+        <p>
+          Reliable reference data is a fundamental requirement for any system that seeks to
+          represent or track external asset values. Future implementations may evaluate
+          decentralized oracle infrastructure or other suitable data mechanisms according to
+          the requirements and risk profile of each supported market.
+        </p>
+
+        <p>
+          Market infrastructure may also be required to provide liquidity and price discovery.
+          Availability, depth, execution quality, and integration status can change over time
+          and should be verified independently rather than assumed from project documentation.
+        </p>
+
+      </section>
+
+
+      <!-- 8 -->
+
+      <section class="wp-section">
+
+        <h2>8. sETH Token Design</h2>
+
+        <div class="wp-table-wrap">
+
+          <table class="wp-table">
+
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Current Information</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>Token Name</td>
+                <td>Synth sETH</td>
+              </tr>
+
+              <tr>
+                <td>Symbol</td>
+                <td>sETH</td>
+              </tr>
+
+              <tr>
+                <td>Network</td>
+                <td>Ethereum Mainnet</td>
+              </tr>
+
+              <tr>
+                <td>Standard</td>
+                <td>ERC-20</td>
+              </tr>
+
+              <tr>
+                <td>Decimals</td>
+                <td>18</td>
+              </tr>
+
+              <tr>
+                <td>Initial Supply</td>
+                <td>2,500,000,000 sETH</td>
+              </tr>
+
+              <tr>
+                <td>Current Maximum Supply</td>
+                <td>1,250,000,000 sETH</td>
+              </tr>
+
+              <tr>
+                <td>Contract</td>
+                <td>Published and independently inspectable on Etherscan</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+
+      <!-- 9 -->
+
+      <section class="wp-section">
+
+        <h2>9. Tokenomics — Synth sETH</h2>
+
+        <p>
+          The Synth sETH supply model is based on a defined initial supply, a permanent burn,
+          and the allocation of the remaining supply across ecosystem and project functions.
+        </p>
+
+
+        <!-- SUPPLY HIGHLIGHTS -->
+
+        <div class="supply-highlight">
+
+          <div class="supply-box">
+
+            <span class="label">
+              Initial Supply
+            </span>
+
+            <span class="value">
+              2,500,000,000 sETH
+            </span>
+
+          </div>
+
+
+          <div class="supply-box">
+
+            <span class="label">
+              Permanent Burn
+            </span>
+
+            <span class="value">
+              1,250,000,000 sETH
+            </span>
+
+          </div>
+
+
+          <div class="supply-box">
+
+            <span class="label">
+              Current Maximum Supply
+            </span>
+
+            <span class="value">
+              1,250,000,000 sETH
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- SUPPLY -->
+
+        <h3>9.1 Supply</h3>
+
+        <ul>
+
+          <li>
+            <strong>Initial Supply:</strong>
+            2,500,000,000 sETH
+          </li>
+
+          <li>
+            <strong>Decimals:</strong>
+            18
+          </li>
+
+        </ul>
+
+
+        <!-- BURN -->
+
+        <h3>9.2 Permanent Burn</h3>
+
+        <p>
+          <strong>1,250,000,000 sETH (50%)</strong>
+          of the initial supply has been permanently burned.
+        </p>
+
+        <p>
+          <strong>Current Maximum Supply:</strong>
+          1,250,000,000 sETH
+        </p>
+
+        <p>
+          The token contract includes a burn function that allows token holders
+          to permanently burn their own sETH.
+        </p>
+
+
+        <!-- ALLOCATION -->
+
+        <h3>9.3 Allocation</h3>
+
+        <div class="wp-table-wrap">
+
+          <table class="wp-table">
+
+            <thead>
+
+              <tr>
+                <th>Allocation</th>
+                <th>Share</th>
+                <th>Amount</th>
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>Ecosystem &amp; Development</td>
+                <td>25%</td>
+                <td>312,500,000 sETH</td>
+              </tr>
+
+              <tr>
+                <td>Liquidity</td>
+                <td>20%</td>
+                <td>250,000,000 sETH</td>
+              </tr>
+
+              <tr>
+                <td>Community &amp; Incentives</td>
+                <td>15%</td>
+                <td>187,500,000 sETH</td>
+              </tr>
+
+              <tr>
+                <td>Treasury / Reserve</td>
+                <td>15%</td>
+                <td>187,500,000 sETH</td>
+              </tr>
+
+              <tr>
+                <td>Public Distribution</td>
+                <td>15%</td>
+                <td>187,500,000 sETH</td>
+              </tr>
+
+              <tr>
+                <td>Team &amp; Contributors</td>
+                <td>10%</td>
+                <td>125,000,000 sETH</td>
+              </tr>
+
+              <tr class="total-row">
+                <td>Total</td>
+                <td>100%</td>
+                <td>1,250,000,000 sETH</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+
+        <!-- UTILITY -->
+
+        <h3>9.4 Token Utility</h3>
+
+        <p>
+          sETH is designed to support the Synth sETH ecosystem through:
+        </p>
+
+        <ul>
+
+          <li>Collateralization</li>
+          <li>Protocol-related fees</li>
+          <li>Governance</li>
+          <li>Staking and incentive mechanisms</li>
+          <li>Liquidity</li>
+          <li>Future synthetic-asset functionality</li>
+
+        </ul>
+
+        <p>
+          These utilities will be introduced progressively as the corresponding protocol
+          components are developed and deployed.
+        </p>
+
+
+        <!-- SUPPLY POLICY -->
+
+        <h3>9.5 Supply Policy</h3>
+
+        <p>
+          The deployed contract does not expose a public mint function.
+        </p>
+
+        <p>
+          No additional token issuance is currently planned beyond the defined supply model.
+        </p>
+
+        <p>
+          Any future changes affecting token supply or utility will be publicly documented
+          before implementation.
+        </p>
+
+      </section>
+
+
+      <!-- 10 -->
+
+      <section class="wp-section">
+
+        <h2>10. Security Principles</h2>
+
+        <p>
+          Security is treated as a prerequisite for future protocol expansion. Potential future
+          contracts should be subjected to appropriate testing, code review, threat analysis,
+          and, where applicable, independent security assessment before being relied upon for
+          significant user activity.
+        </p>
+
+        <ul>
+
+          <li>
+            <strong>Smart-contract risk:</strong>
+            Software vulnerabilities can lead to loss of assets or unexpected behavior.
+          </li>
+
+          <li>
+            <strong>Oracle risk:</strong>
+            Incorrect, delayed, manipulated, or unavailable market data can affect protocol decisions.
+          </li>
+
+          <li>
+            <strong>Collateral risk:</strong>
+            Rapid market movements can make collateral systems vulnerable to under-collateralization
+            or liquidation cascades.
+          </li>
+
+          <li>
+            <strong>Liquidity risk:</strong>
+            Limited market depth can produce significant price impact and make positions difficult to exit.
+          </li>
+
+          <li>
+            <strong>Integration risk:</strong>
+            External protocols and infrastructure can introduce additional dependencies and failure modes.
+          </li>
+
+          <li>
+            <strong>Governance risk:</strong>
+            Future governance mechanisms may introduce risks associated with decision-making,
+            upgrades, or parameter changes.
+          </li>
+
+          <li>
+            <strong>Regulatory risk:</strong>
+            The legal treatment of digital assets and related applications varies by jurisdiction and may change.
+          </li>
+
+        </ul>
+
+      </section>
+
+
+      <!-- 11 -->
+
+      <section class="wp-section">
+
+        <h2>11. Development Roadmap</h2>
+
+        <div class="wp-table-wrap">
+
+          <table class="wp-table">
+
+            <thead>
+
+              <tr>
+                <th>Phase</th>
+                <th>Status</th>
+                <th>Focus</th>
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>Phase 1</td>
+                <td>Completed</td>
+                <td>
+                  Project architecture, ERC-20 development,
+                  and initial documentation.
+                </td>
+              </tr>
+
+              <tr>
+                <td>Phase 2</td>
+                <td>Completed</td>
+                <td>
+                  Ethereum Mainnet deployment and public contract verification.
+                </td>
+              </tr>
+
+              <tr>
+                <td>Phase 3</td>
+                <td>Planned</td>
+                <td>
+                  Documentation refinement, security assessment,
+                  technical research, and evaluation of future protocol components.
+                </td>
+              </tr>
+
+              <tr>
+                <td>Phase 4</td>
+                <td>Planned</td>
+                <td>
+                  Future ecosystem integrations and additional functionality
+                  subject to implementation, security, and project readiness.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <p class="roadmap-note">
+          Roadmap phases are directional. A planned phase does not constitute a promise of
+          delivery, and implementation may be modified, delayed, or discontinued in response
+          to technical, security, regulatory, or market considerations.
+        </p>
+
+      </section>
+
+
+      <!-- 12 -->
+
+      <section class="wp-section">
+
+        <h2>12. Project Identity and Name</h2>
+
+        <p>
+          Synth sETH is an independent project and is not affiliated with, endorsed by,
+          sponsored by, or operated by Synthetix, UMA, or any other protocol or organization.
+        </p>
+
+        <p>
+          The project name is used solely as the project's own identifier. The presence of
+          “sETH” in the name should not be interpreted as evidence of ownership, partnership,
+          endorsement, shared development, technical integration, or any other relationship
+          with Synthetix or another similarly named project.
+        </p>
+
+        <p>
+          Because similarly named projects may exist in the broader digital-asset ecosystem,
+          users should always identify the project by its complete name, official contract
+          address, Ethereum network, and independently verifiable on-chain information rather
+          than by the symbol alone.
+        </p>
+
+      </section>
+
+
+      <!-- 13 -->
+
+      <section class="wp-section">
+
+        <h2>13. Project Development and Contributor Privacy</h2>
+
+        <p>
+          Synth sETH is developed as an independent project. The project does not publish
+          private personal information about individual contributors solely for the purpose
+          of presenting a public-facing website.
+        </p>
+
+        <p>
+          Where contributor or organizational information is made public in the future,
+          it should be limited to information that the relevant individuals or organizations
+          have intentionally chosen to disclose. The absence of personal identifying information
+          on this website should not be interpreted as a claim of anonymity, decentralization,
+          or any other specific organizational structure.
+        </p>
+
+        <p>
+          Project ownership and on-chain permissions should be evaluated from the deployed
+          contract and verifiable blockchain records where applicable. This website does not
+          substitute for on-chain verification.
+        </p>
+
+      </section>
+
+
+      <!-- 14 -->
+
+      <section class="wp-section">
+
+        <h2>14. Transparency and Verification</h2>
+
+        <p>
+          The project's approach is to distinguish verifiable facts from future plans.
+          Contract address, network, token standard, decimals, total supply, and on-chain
+          activity can be independently checked through Ethereum infrastructure and blockchain explorers.
+        </p>
+
+        <p>
+          Official project social and community channels are published through the project
+          website when established. The currently published official channels are Telegram
+          and Discord. No placeholder, unofficial, or unverified social account is presented
+          as an official Synth sETH channel.
+        </p>
+
+        <div class="wp-link-box">
+
+          <p>
+            Official Telegram:
+            <a href="https://t.me/synth_seth" target="_blank" rel="noopener">
+              https://t.me/synth_seth
+            </a>
+          </p>
+
+        </div>
+
+        <div class="wp-link-box">
+
+          <p>
+            Official Discord:
+            <a href="https://discord.gg/TnHskRFDU3" target="_blank" rel="noopener">
+              https://discord.gg/TnHskRFDU3
+            </a>
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- 15 -->
+
+      <section class="wp-section">
+
+        <h2>15. Conclusion</h2>
+
+        <p>
+          Synth sETH establishes an Ethereum-native ERC-20 token foundation and a documented
+          direction for potential future protocol development. The project emphasizes clear
+          separation between what is deployed today and what may be developed tomorrow.
+        </p>
+
+        <p>
+          Future expansion into synthetic assets or related decentralized infrastructure would
+          require additional technical implementation, security work, testing, appropriate risk
+          controls, and transparent documentation. Until those components are actually deployed,
+          they remain development objectives rather than existing product capabilities.
+        </p>
+
+      </section>
+
+
+      <!-- DISCLAIMER -->
+
+      <section class="wp-disclaimer">
+
+        <h2>Disclaimer</h2>
+
+        <p>
+          This whitepaper is provided for general informational purposes only. It is not financial,
+          investment, legal, accounting, tax, or other professional advice, and it does not
+          constitute an offer, solicitation, or guarantee concerning any digital asset or future product.
+        </p>
+
+        <p>
+          Synth sETH is an independent project and has no affiliation with, endorsement from,
+          sponsorship by, or operation by Synthetix, UMA, or any other protocol or organization.
+          Digital assets and smart-contract systems involve substantial risks, including volatility,
+          liquidity limitations, software vulnerabilities, oracle failures, integration failures,
+          governance risks, and regulatory uncertainty.
+        </p>
+
+        <p>
+          Statements concerning future functionality, integrations, utility, markets, governance,
+          staking, collateral systems, or other protocol components describe potential development
+          only. They are not guarantees that such functionality will be implemented or remain available.
+          Users should independently verify on-chain information and conduct their own due diligence
+          before interacting with any digital-asset system.
+        </p>
+
+      </section>
+
+
+      <!-- FOOTER -->
+
+      <footer class="wp-footer">
+
+        <p>
+          <a href="index.html">← Back to Home</a>
+        </p>
+
+        <p>
+          © 2026 Synth sETH. All rights reserved.
+        </p>
+
+      </footer>
+
+    </div>
+
+  </main>
+
+</body>
+</html>
